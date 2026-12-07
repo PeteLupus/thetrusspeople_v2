@@ -103,6 +103,7 @@ export default function Footer() {
                             <li>
                                 <a
                                     href={PHONE_HREF}
+                                    data-place="footer"
                                     className="text-sm text-gray-400 transition-colors hover:text-terracotta"
                                 >
                                     {PHONE}
@@ -111,6 +112,7 @@ export default function Footer() {
                             <li>
                                 <a
                                     href={`mailto:${EMAIL}`}
+                                    data-place="footer"
                                     className="text-sm text-gray-400 transition-colors hover:text-terracotta"
                                 >
                                     {EMAIL}

@@ -16,6 +16,7 @@ import SuccessState from './SuccessState';
 import type { QuoteFormData } from '@/lib/types';
 import { QUOTE_STEP_LABELS } from '@/lib/constants';
 import { readAttribution } from '@/lib/attribution';
+import { sendQuoteRequest } from '@/lib/analytics';
 
 // ─── Validation Schema ─────────────────────────────────────────────────────────
 
@@ -167,6 +168,7 @@ export default function QuoteForm() {
       const data = await res.json();
       setReferenceNumber(data.referenceNumber);
       setSubmitStatus('success');
+      sendQuoteRequest(data.referenceNumber);
     } catch {
       setSubmitStatus('error');
     } finally {

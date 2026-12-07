@@ -107,6 +107,7 @@ export default function Navigation() {
                     <div className="hidden items-center gap-4 lg:flex">
                         <a
                             href={PHONE_HREF}
+                            data-place="header"
                             className="flex items-center gap-2 text-sm font-medium text-text-primary transition-colors hover:text-timber"
                         >
                             <Phone className="h-4 w-4" />
@@ -172,6 +173,7 @@ export default function Navigation() {
                     <div className="mt-6 space-y-3">
                         <a
                             href={PHONE_HREF}
+                            data-place="menu"
                             className="flex items-center gap-2 text-sm font-medium text-text-primary"
                         >
                             <Phone className="h-4 w-4 text-timber" />

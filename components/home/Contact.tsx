@@ -10,6 +10,7 @@ import SectionHeader from '@/components/ui/SectionHeader';
 import Button from '@/components/ui/Button';
 import { CONTACT_SECTION, PROJECT_TYPES, PHONE, EMAIL, ADDRESS } from '@/lib/constants';
 import { readAttribution } from '@/lib/attribution';
+import { sendEvent } from '@/lib/analytics';
 
 const schema = z.object({
   name: z.string().min(2, 'Name is required'),
@@ -64,6 +65,8 @@ export default function Contact({ section, contactInfo }: ContactProps) {
         body: JSON.stringify({ ...data, ...readAttribution() }),
       });
       if (res.ok) {
+        // The honeypot answers success too; a filled one is a bot, not a message.
+        if (!data.website) sendEvent({ name: 'contact_message', params: { form: 'contact' } });
         setStatus('success');
         reset();
       } else {
@@ -108,7 +111,7 @@ export default function Contact({ section, contactInfo }: ContactProps) {
                 </div>
                 <div>
                   <p className="font-heading text-sm font-semibold text-charcoal">Call Us</p>
-                  <a href={`tel:${phone.replace(/\s/g, '')}`} className="text-sm text-timber hover:underline">{phone}</a>
+                  <a href={`tel:${phone.replace(/\s/g, '')}`} data-place="home_card" className="text-sm text-timber hover:underline">{phone}</a>
                 </div>
               </div>
 
@@ -118,7 +121,7 @@ export default function Contact({ section, contactInfo }: ContactProps) {
                 </div>
                 <div>
                   <p className="font-heading text-sm font-semibold text-charcoal">Email Us</p>
-                  <a href={`mailto:${email}`} className="text-sm text-timber hover:underline">{email}</a>
+                  <a href={`mailto:${email}`} data-place="home_card" className="text-sm text-timber hover:underline">{email}</a>
                 </div>
               </div>
 

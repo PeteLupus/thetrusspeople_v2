@@ -6,7 +6,7 @@
 - **Status:** LIVE — thetrusspeople.com.au on Vercel
 - **Phase:** Post-Launch
 - **Notion:** https://www.notion.so/e36726bb56804c8ca5d8f370572234c1
-- **Vercel Project:** thetrusspeople-nextjs
+- **Vercel Project:** thetrusspeople-v2
 - **Local Path:** ~/Projects/clients/truss-people/v2/
 - **Repo:** PeteLupus/thetrusspeople_v2
 

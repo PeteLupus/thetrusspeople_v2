@@ -142,7 +142,7 @@ export default function FAQPage() {
                         </h2>
                         <p className="mx-auto mb-8 max-w-xl text-base text-gray-300">
                             Call us on{' '}
-                            <a href={PHONE_HREF} className="text-terracotta hover:underline">
+                            <a href={PHONE_HREF} data-place="faq" className="text-terracotta hover:underline">
                                 {PHONE}
                             </a>{' '}
                             or send us your plans and our team will get back to you.

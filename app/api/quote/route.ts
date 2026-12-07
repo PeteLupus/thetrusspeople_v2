@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { buildQuoteEmailHtml } from '@/lib/quote-email';
 import { getResend } from '@/lib/mailer';
 import { buildLeadPayload, recordLead } from '@/lib/leadLedger';
+import { isEnquiryTest } from '@/lib/enquiryTest';
 
 function generateReferenceNumber(): string {
   const date = new Date().toISOString().split('T')[0].replace(/-/g, '');
@@ -39,6 +40,11 @@ export async function POST(request: NextRequest) {
       storeys, estimatedTimeline, additionalDetails,
       files: fileMeta,
     };
+
+    if (isEnquiryTest(email)) {
+      console.log('[enquiry-test] quote');
+      return NextResponse.json({ success: true, referenceNumber });
+    }
 
     const apiKey = process.env.RESEND_API_KEY;
     const contactEmails = process.env.CONTACT_EMAIL;

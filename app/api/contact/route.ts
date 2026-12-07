@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getResend } from '@/lib/mailer';
 import { buildLeadPayload, recordLead } from '@/lib/leadLedger';
+import { isEnquiryTest } from '@/lib/enquiryTest';
 
 // In-memory rate limit: 5 requests per 15 minutes per IP
 const rateLimitMap = new Map<string, number[]>();
@@ -40,12 +41,18 @@ export async function POST(request: NextRequest) {
         // and silently dropped it from every email until 10 Oct 2026. Accept either.
         const businessName = body.businessName ?? body.company;
 
-        // Validate required fields
-        if (!name || !email || !phone || !message) {
+        // Validate required fields. Phone is optional on the form, so a blank one is
+        // accepted; it refused every contact without a phone until 7 Dec 2026.
+        if (!name || !email || !message) {
             return NextResponse.json(
                 { error: 'Missing required fields' },
                 { status: 400 }
             );
+        }
+
+        if (isEnquiryTest(email)) {
+            console.log('[enquiry-test] contact');
+            return NextResponse.json({ success: true });
         }
 
         const apiKey = process.env.RESEND_API_KEY;
@@ -72,7 +79,7 @@ export async function POST(request: NextRequest) {
           <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Name</td><td style="padding: 8px; border: 1px solid #ddd;">${name}</td></tr>
           ${businessName ? `<tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Business</td><td style="padding: 8px; border: 1px solid #ddd;">${businessName}</td></tr>` : ''}
           <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Email</td><td style="padding: 8px; border: 1px solid #ddd;">${email}</td></tr>
-          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Phone</td><td style="padding: 8px; border: 1px solid #ddd;">${phone}</td></tr>
+          <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Phone</td><td style="padding: 8px; border: 1px solid #ddd;">${phone || ''}</td></tr>
           ${suburb ? `<tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Suburb</td><td style="padding: 8px; border: 1px solid #ddd;">${suburb}</td></tr>` : ''}
           ${projectType ? `<tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Project Type</td><td style="padding: 8px; border: 1px solid #ddd;">${projectType}</td></tr>` : ''}
           <tr><td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">Message</td><td style="padding: 8px; border: 1px solid #ddd;">${message}</td></tr>
