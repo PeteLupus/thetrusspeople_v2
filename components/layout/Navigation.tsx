@@ -136,7 +136,7 @@ export default function Navigation() {
             {/* Mobile Menu Overlay — outside <header> so backdrop-filter doesn't trap it */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+                    className="fixed inset-0 z-30 bg-black/50 lg:hidden"
                     onClick={() => setIsOpen(false)}
                 />
             )}
@@ -144,7 +144,7 @@ export default function Navigation() {
             {/* Mobile Menu Panel — outside <header> so backdrop-filter doesn't trap it */}
             <div
                 className={cn(
-                    'fixed inset-y-0 right-0 z-50 w-[75%] max-w-[320px] bg-white shadow-xl transition-transform duration-300 lg:hidden',
+                    'fixed inset-y-0 right-0 z-40 w-[75%] max-w-[320px] bg-white shadow-xl transition-transform duration-300 lg:hidden',
                     isOpen ? 'translate-x-0' : 'translate-x-full'
                 )}
             >
