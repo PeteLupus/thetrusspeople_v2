@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import type { AccordionItem as AccordionItemType } from '@/lib/types';
 import { cn } from '@/lib/utils';
@@ -56,20 +56,19 @@ export default function Accordion({ items, defaultOpenAll }: AccordionProps) {
                                 <Plus className="h-4 w-4" />
                             </span>
                         </button>
-                        <AnimatePresence initial={false}>
-                            {isActive && (
-                                <motion.div
-                                    initial={{ height: 0, opacity: 0 }}
-                                    animate={{ height: 'auto', opacity: 1 }}
-                                    exit={{ height: 0, opacity: 0 }}
-                                    transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
-                                >
-                                    <div className="px-6 pb-5 text-sm leading-relaxed text-text-light">
-                                        {item.content}
-                                    </div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
+                        {/* Always rendered, collapsed to zero height when closed, so every answer
+                            is in the served HTML for search and AI crawlers. */}
+                        <motion.div
+                            initial={false}
+                            animate={isActive ? { height: 'auto', opacity: 1 } : { height: 0, opacity: 0 }}
+                            transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+                            className="overflow-hidden"
+                            aria-hidden={!isActive}
+                        >
+                            <div className="px-6 pb-5 text-sm leading-relaxed text-text-light">
+                                {item.content}
+                            </div>
+                        </motion.div>
                     </div>
                 );
             })}

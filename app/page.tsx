@@ -12,7 +12,7 @@ import {
   PRODUCTS_SECTION, PRODUCTS, STATS,
   GALLERY_SECTION, GALLERY_ITEMS,
   TESTIMONIALS_SECTION, TESTIMONIALS,
-  CONTACT_SECTION, PHONE, EMAIL, ADDRESS,
+  CONTACT_SECTION, PHONE, EMAIL, ADDRESS, SERVICE_AREAS,
 } from '@/lib/constants';
 
 // The homepage keeps the canonical the root layout used to supply for everything.
@@ -30,7 +30,7 @@ export default function Home() {
       <Gallery section={GALLERY_SECTION} items={GALLERY_ITEMS} />
       <Testimonials section={TESTIMONIALS_SECTION} testimonials={TESTIMONIALS} />
       <Contact section={CONTACT_SECTION} contactInfo={{ phone: PHONE, email: EMAIL, address: ADDRESS }} />
-      <ServiceAreas areas={[]} />
+      <ServiceAreas areas={SERVICE_AREAS} />
     </>
   );
 }

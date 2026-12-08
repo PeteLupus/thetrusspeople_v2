@@ -845,6 +845,85 @@ export const SERVICE_AREAS = [
     'South East Melbourne',
 ];
 
+// FAQ. The /faq page, its FAQPage structured data and the product pages all read from here,
+// so the answers cannot drift apart. The two sentences below sit inside the FAQ answers word for word.
+export const FAQ_LEAD_TIME =
+    'For standard residential projects we typically quote 2–4 weeks from plan approval to delivery.';
+export const FAQ_DELIVERY_AREAS =
+    'We deliver across Greater Melbourne and regional Victoria from our Coolaroo facility. This includes Geelong, Ballarat, Bendigo, the Mornington Peninsula, and the Bellarine Peninsula.';
+
+export const FAQ_ITEMS: AccordionItem[] = [
+    {
+        title: 'What is your typical lead time for trusses and wall frames?',
+        content:
+            `Lead times vary depending on project size and our current production schedule. ${FAQ_LEAD_TIME} We confirm dates upfront and keep you informed throughout production — no surprises. If your build schedule is tight, call us early and we'll do everything we can to work around it.`,
+    },
+    {
+        title: 'Do I need engineering drawings or architectural plans to get a quote?',
+        content:
+            'Yes — to provide an accurate quote and engineer your trusses and frames correctly, we need your architectural or engineering plans. You can upload them directly through our quote form (we accept PDF, DWG, DXF, and image files up to 100MB). If you only have sketches or rough plans, call us first and we can advise on what information we need.',
+    },
+    {
+        title: 'What areas do you deliver to?',
+        content:
+            `${FAQ_DELIVERY_AREAS} Delivery is handled by crane truck operators who have worked with us for over 10 years — not random third-party carriers. For oversize loads, we organise escort vehicles, VicRoads permits, and traffic management.`,
+    },
+    {
+        title: 'Do you deliver interstate?',
+        content:
+            'Yes. While most of our work is across Greater Melbourne and regional Victoria, we\'ve delivered truss and frame packages interstate — including South Australia, Tasmania, and New South Wales. Our team handles oversize-load logistics end-to-end: VicRoads permits, escort vehicles, traffic management, and interstate transport coordination. If you\'re building outside Victoria, call us and we\'ll let you know what\'s feasible for your site and timeline.',
+    },
+    {
+        title: 'Can you manufacture trusses for complex or non-standard roof designs?',
+        content:
+            'Yes. Our detailers handle standard gable, hip, Dutch gable, scissor, attic, and multi-level complex configurations. Every truss is engineered in-house to your specific plans using Multinail engineering software. If you\'re unsure whether your design is achievable, send us your plans and we\'ll assess it.',
+    },
+    {
+        title: 'What timber standard do your products comply with?',
+        content:
+            'Our timber roof trusses and wall frames are engineered to AS1684 — the Australian standard for residential timber-framed construction. We use Multinail nail plates and connector systems, and all timber is sourced from trusted Australian suppliers including Meyer Timber, VTW, and City Timber.',
+    },
+    {
+        title: 'Do you supply wall frames and floor systems, or trusses only?',
+        content:
+            'We supply complete framing packages: timber roof trusses, wall frames, and floor systems (Multistrut, Span Joists, Steelwood, and I-joists). Ordering your full framing package from us means everything is engineered to integrate seamlessly — no coordination issues between separate suppliers.',
+    },
+    {
+        title: 'What is the difference between Multistrut and Steelwood floor systems?',
+        content:
+            'Multistrut is our standard engineered floor joist system suited to most residential spans. Steelwood uses solid timber chords with galvanised steel diagonal webs — it\'s engineered for longer spans (floor spans up to 10 metres, roof spans up to 20 metres) and higher load requirements. Steelwood is often used in light commercial applications and can reduce the need for concrete slabs, potentially saving up to 50% on slab construction costs. Our team can advise which system suits your project.',
+    },
+    {
+        title: 'Do you offer crane hire for truss installation?',
+        content:
+            'Yes. We offer Franna crane hire with experienced operators who are familiar with timber framing. Our crane service can be coordinated with your delivery for a streamlined installation day. Contact us when requesting your quote to include crane hire.',
+    },
+    {
+        title: 'Do you do on-site measuring?',
+        content:
+            'Yes. We offer a professional site measuring service to ensure your trusses, frames, and floor systems are manufactured to exact specifications before production begins. This eliminates costly errors and is included in most framing packages. Ask us about it when you get in touch.',
+    },
+    {
+        title: 'Are you a family business?',
+        content:
+            'Yes. The Truss People was founded in 2006 by brothers Victor and Tony Manoski, who stepped in to save a struggling truss plant from closing. We operate from our Coolaroo facility with long-term employees who know the building industry inside out. When you call, you speak directly with our detailers, engineers, production leads, or the business owners — not a call centre.',
+    },
+];
+
+// The FAQ's lead time and delivery areas sentences, shown as plain text on the product pages
+// that already carry a lead time or area line. Word for word, with "to" for the dash in the figure.
+// Lead time only on the trusses, wall frames and delivery pages (the FAQ question names trusses
+// and wall frames); areas not on site measuring or crane hire (the sentence is about delivery).
+const PRODUCT_LEAD_TIME_LINE = FAQ_LEAD_TIME.replace(String.fromCharCode(0x2013), ' to ');
+
+export const PRODUCT_FAQ_LINES: Record<string, string[]> = {
+    'timber-roof-trusses': [PRODUCT_LEAD_TIME_LINE, FAQ_DELIVERY_AREAS],
+    'wall-frames': [PRODUCT_LEAD_TIME_LINE, FAQ_DELIVERY_AREAS],
+    'floor-joists': [FAQ_DELIVERY_AREAS],
+    'steelwood': [FAQ_DELIVERY_AREAS],
+    'delivery': [PRODUCT_LEAD_TIME_LINE, FAQ_DELIVERY_AREAS],
+};
+
 // Footer
 export const FOOTER_COLUMNS: FooterColumn[] = [
     {

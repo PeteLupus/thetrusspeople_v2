@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, Shield, TreePine, Ruler, Truck, Leaf, Users, Clock, Zap, ChevronRight } from 'lucide-react';
-import { PRODUCT_PAGES, PRODUCTS } from '@/lib/constants';
+import { PRODUCT_PAGES, PRODUCTS, PRODUCT_FAQ_LINES } from '@/lib/constants';
 import type { Metadata } from 'next';
 import type { ProductBenefit } from '@/lib/types';
 
@@ -149,6 +149,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <div className="space-y-4">
                 {product.content.map((paragraph, i) => (
                   <p key={i} className="text-base leading-relaxed text-text-light">{paragraph}</p>
+                ))}
+                {(PRODUCT_FAQ_LINES[slug] ?? []).map((line, i) => (
+                  <p key={`faq-${i}`} className="text-base leading-relaxed text-text-light">{line}</p>
                 ))}
               </div>
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
