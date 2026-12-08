@@ -914,14 +914,17 @@ export const FAQ_ITEMS: AccordionItem[] = [
 // that already carry a lead time or area line. Word for word, with "to" for the dash in the figure.
 // Lead time only on the trusses, wall frames and delivery pages (the FAQ question names trusses
 // and wall frames); areas not on site measuring or crane hire (the sentence is about delivery).
+// On the product pages the areas sentence drops "from our Coolaroo facility" (Main's ruling,
+// 9 Dec 2026: no extra Coolaroo in copy we add); the FAQ answer keeps it.
 const PRODUCT_LEAD_TIME_LINE = FAQ_LEAD_TIME.replace(String.fromCharCode(0x2013), ' to ');
+const PRODUCT_AREAS_LINE = FAQ_DELIVERY_AREAS.replace(' from our Coolaroo facility', '');
 
 export const PRODUCT_FAQ_LINES: Record<string, string[]> = {
-    'timber-roof-trusses': [PRODUCT_LEAD_TIME_LINE, FAQ_DELIVERY_AREAS],
-    'wall-frames': [PRODUCT_LEAD_TIME_LINE, FAQ_DELIVERY_AREAS],
-    'floor-joists': [FAQ_DELIVERY_AREAS],
-    'steelwood': [FAQ_DELIVERY_AREAS],
-    'delivery': [PRODUCT_LEAD_TIME_LINE, FAQ_DELIVERY_AREAS],
+    'timber-roof-trusses': [PRODUCT_LEAD_TIME_LINE, PRODUCT_AREAS_LINE],
+    'wall-frames': [PRODUCT_LEAD_TIME_LINE, PRODUCT_AREAS_LINE],
+    'floor-joists': [PRODUCT_AREAS_LINE],
+    'steelwood': [PRODUCT_AREAS_LINE],
+    'delivery': [PRODUCT_LEAD_TIME_LINE, PRODUCT_AREAS_LINE],
 };
 
 // Footer

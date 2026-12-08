@@ -58,7 +58,11 @@ export function GET() {
         '',
     ];
 
-    return new Response(lines.join('\n'), {
+    // Each em or en dash in a title or description becomes a comma here only (Main's ruling,
+    // 9 Dec 2026); the pages' own metadata is left as it is.
+    const dash = new RegExp(`\\s*[${String.fromCharCode(0x2014, 0x2013)}]\\s*`, 'g');
+
+    return new Response(lines.join('\n').replace(dash, ', '), {
         headers: { 'Content-Type': 'text/plain; charset=utf-8' },
     });
 }
