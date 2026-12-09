@@ -861,7 +861,7 @@ export const FAQ_ITEMS: AccordionItem[] = [
     {
         title: 'Do I need engineering drawings or architectural plans to get a quote?',
         content:
-            'Yes — to provide an accurate quote and engineer your trusses and frames correctly, we need your architectural or engineering plans. You can upload them directly through our quote form (we accept PDF, DWG, DXF, and image files up to 100MB). If you only have sketches or rough plans, call us first and we can advise on what information we need.',
+            'Yes — to provide an accurate quote and engineer your trusses and frames correctly, we need your architectural or engineering plans. You can upload them directly through our quote form (we accept PDF, DWG, DXF, and image files up to 25 MB each, up to 10 files). If you only have sketches or rough plans, call us first and we can advise on what information we need.',
     },
     {
         title: 'What areas do you deliver to?',
